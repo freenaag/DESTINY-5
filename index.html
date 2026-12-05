@@ -4,7 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>팔자를 바꾸는 5분</title>
-<meta name="description" content="생년월일시를 입력하면 일주(60갑자) 계산으로 오늘의 오행을 찾아, 그에 맞는 확언 문장과 실천 과제를 카드로 보여주는 도구">
+<meta name="description" content="생년월일시를 입력하면 일주(60갑자) 계산으로 오늘의 오행을 찾아, 그에 맞는 확언 문장과 실천 과제를 카드로 보여주는 도구. 김동하 저자(『5분에 책 1권 읽기』)가 만든 5분 습관 도구입니다.">
+<meta name="author" content="김동하">
+<link rel="canonical" href="https://freenaag.github.io/DESTINY-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="팔자를 바꾸는 5분">
+<meta property="og:title" content="팔자를 바꾸는 5분 · 오늘의 기운과 확언">
+<meta property="og:description" content="생년월일시로 일주(60갑자)를 찾아 오늘의 오행에 맞는 확언 한 문장과 실천 과제를 건넵니다. 김동하 저자 · 『5분에 책 1권 읽기』">
+<meta property="og:url" content="https://freenaag.github.io/DESTINY-5/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://freenaag.github.io/DESTINY-5/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="팔자를 바꾸는 5분 · 오늘의 기운과 확언">
+<meta name="twitter:description" content="생년월일시로 일주(60갑자)를 찾아 오늘의 오행에 맞는 확언 한 문장과 실천 과제를 건넵니다. 김동하 저자 · 『5분에 책 1권 읽기』">
+<meta name="twitter:image" content="https://freenaag.github.io/DESTINY-5/og-image.png">
+<meta name="theme-color" content="#b8402c">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YTRR5SD5Y3"></script>
 <script>
@@ -165,6 +181,35 @@
     background:var(--surface-2); color:var(--text); font-size:13.5px; cursor:pointer;
   }
 
+  /* 저자·책 안내 */
+  .author{
+    margin-top:24px; padding:22px 22px 6px; border-top:1px solid var(--border);
+    text-align:center;
+  }
+  .author-kicker{
+    font-size:10px; letter-spacing:.22em; color:var(--muted); margin:0 0 9px; text-transform:uppercase;
+  }
+  .author-name{
+    font-family:"Gowun Batang",serif; font-size:14.5px; margin:0 0 3px; color:var(--text);
+  }
+  .author-name .role{ color:var(--muted); font-size:12.5px; font-weight:400; }
+  .author-sub{ font-size:11.5px; color:var(--muted); margin:0 0 16px; line-height:1.6; }
+  .author-links{ display:flex; flex-direction:column; gap:7px; text-align:left; }
+  .author-link{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:10px 13px; border:1px solid var(--border); border-radius:11px;
+    background:var(--surface-2); color:var(--text); text-decoration:none; font-size:13px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .author-link:hover{ border-color:var(--accent); }
+  .author-link .bk{ font-family:"Gowun Batang",serif; line-height:1.35; }
+  .author-link .where{ font-size:11px; color:var(--muted); white-space:nowrap; letter-spacing:.02em; }
+  .author-link .where::after{ content:" ↗"; }
+  .author-link.primary{ border-color:var(--brass-soft); background:var(--brass-soft); }
+  .author-link.primary .bk{ color:var(--brass); font-weight:700; }
+  .author-link.primary .where{ color:var(--brass); }
+  .author-link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
   @media (prefers-reduced-motion: reduce){
     .stamp .fill{ transition:none; }
   }
@@ -225,6 +270,26 @@
       <button class="ghost-btn" id="resetBtn">🔄 다시 입력</button>
     </div>
     <p class="note">일주(60갑자) 계산은 실제 만세력 대조 검증을 거쳤습니다. 문장은 두 도서(신념의 마력·인간관계론)의 철학에서 영감을 받아 새로 쓴 재구성 확언이며 원문 인용이 아닙니다.</p>
+  </div>
+
+  <div class="author">
+    <p class="author-kicker">만든 사람</p>
+    <p class="author-name">김동하 <span class="role">저자 · 『5분에 책 1권 읽기』</span></p>
+    <p class="author-sub">5분에 책 한 권을 읽는 우뇌 속독법을 만들고 가르칩니다.<br>오늘의 문장을 책으로 이어가 보세요.</p>
+    <div class="author-links">
+      <a class="author-link" href="https://product.kyobobook.co.kr/detail/S000221882528" target="_blank" rel="noopener noreferrer" data-book="5분에 책 1권 읽기">
+        <span class="bk">『5분에 책 1권 읽기』</span><span class="where">교보문고</span>
+      </a>
+      <a class="author-link" href="https://product.kyobobook.co.kr/detail/S000221882527" target="_blank" rel="noopener noreferrer" data-book="AI 시대 최고의 집중력">
+        <span class="bk">『AI 시대 최고의 집중력』</span><span class="where">교보문고</span>
+      </a>
+      <a class="author-link" href="https://product.kyobobook.co.kr/detail/S000221950454" target="_blank" rel="noopener noreferrer" data-book="AI 시대, 영재를 만드는 뇌 공부법">
+        <span class="bk">『AI 시대, 영재를 만드는 뇌 공부법』</span><span class="where">교보문고</span>
+      </a>
+      <a class="author-link primary" href="https://freenaag.github.io/korea-brain-power/" target="_blank" rel="noopener noreferrer" data-book="5분 독서 무료 체험">
+        <span class="bk">5분 독서 무료 체험 · 프로그램 안내</span><span class="where">바로가기</span>
+      </a>
+    </div>
   </div>
 </div>
 
@@ -411,14 +476,33 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
   document.getElementById('formView').style.display='block';
 });
 
+document.querySelectorAll('.author-link').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    if(typeof gtag === 'function'){
+      gtag('event', 'book_click', { book: a.dataset.book, link_url: a.href });
+    }
+  });
+});
+
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){
-  let line='', curY=y;
+  let line='', curY=y, lastY=y;
   for(const ch of text.split('')){
     const test=line+ch;
-    if(ctx.measureText(test).width>maxWidth && line!==''){ ctx.fillText(line,x,curY); line=ch; curY+=lineHeight; }
+    if(ctx.measureText(test).width>maxWidth && line!==''){ ctx.fillText(line,x,curY); lastY=curY; line=ch; curY+=lineHeight; }
     else line=test;
   }
-  ctx.fillText(line,x,curY);
+  ctx.fillText(line,x,curY); lastY=curY;
+  return lastY;
+}
+
+function countLines(ctx,text,maxWidth){
+  let line='', n=1;
+  for(const ch of text.split('')){
+    const test=line+ch;
+    if(ctx.measureText(test).width>maxWidth && line!==''){ n++; line=ch; }
+    else line=test;
+  }
+  return n;
 }
 
 document.getElementById('saveBtn').addEventListener('click', ()=>{
@@ -433,25 +517,54 @@ document.getElementById('saveBtn').addEventListener('click', ()=>{
   else{ grad.addColorStop(0,'#fffcf5'); grad.addColorStop(1,'#f3ecdd'); }
   ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
 
+  const M=60, maxW=W-M*2, FOOT_RULE=H-150;
+  const quoteText=`"${currentItem.text}"`, actionText='🌱 ' + currentItem.action;
+
+  // 본문 높이를 먼저 재서 하단 출처줄과 겹치지 않게 시작점을 잡는다
+  ctx.font='700 38px "Gowun Batang", serif';
+  const qLines=countLines(ctx, quoteText, maxW);
+  ctx.font='400 25px "Gowun Dodum", sans-serif';
+  const eLines=countLines(ctx, currentItem.explain, maxW);
+  ctx.font='400 23px "Gowun Dodum", sans-serif';
+  const aLines=countLines(ctx, actionText, maxW);
+  const contentH=(qLines-1)*54 + 52 + (eLines-1)*38 + 46 + (aLines-1)*36;
+  let qy=214;
+  if(qy+contentH > FOOT_RULE-30) qy=Math.max(176, FOOT_RULE-30-contentH);
+
   ctx.fillStyle = dark ? '#dd6249' : '#b8402c';
   ctx.font='600 26px "Gowun Batang", serif';
-  ctx.fillText(`나의 일주: ${currentDayPillar.ganji} (${currentElement}) · 오늘: ${currentTodayPillar.ganji}`, 60, 120);
+  ctx.fillText(`나의 일주: ${currentDayPillar.ganji} (${currentElement}) · 오늘: ${currentTodayPillar.ganji}`, M, 120);
 
   ctx.fillStyle = dark ? '#ede8f3' : '#241f2c';
   ctx.font='700 38px "Gowun Batang", serif';
-  wrapText(ctx, `"${currentItem.text}"`, 60, 220, W-120, 54);
+  const qBase=wrapText(ctx, quoteText, M, qy, maxW, 54);
 
   ctx.fillStyle = dark ? '#958fa9' : '#6c6577';
   ctx.font='400 25px "Gowun Dodum", sans-serif';
-  wrapText(ctx, currentItem.explain, 60, 480, W-120, 38);
+  const eBase=wrapText(ctx, currentItem.explain, M, qBase+52, maxW, 38);
 
   ctx.fillStyle = dark ? '#cda15a' : '#9c722f';
   ctx.font='400 23px "Gowun Dodum", sans-serif';
-  wrapText(ctx, '🌱 ' + currentItem.action, 60, 620, W-120, 36);
+  wrapText(ctx, actionText, M, eBase+46, maxW, 36);
+
+  // 하단 구분선 · 날짜 · 저자 출처
+  ctx.strokeStyle = dark ? 'rgba(255,255,255,.10)' : 'rgba(30,22,10,.12)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(M, FOOT_RULE+0.5); ctx.lineTo(W-M, FOOT_RULE+0.5); ctx.stroke();
 
   ctx.fillStyle = dark ? '#6e6a80' : '#a39d8f';
   ctx.font='400 18px "Gowun Dodum", sans-serif';
-  ctx.fillText('팔자를 바꾸는 5분 · ' + new Date().toLocaleDateString('ko-KR'), 60, H-60);
+  ctx.fillText('팔자를 바꾸는 5분 · ' + new Date().toLocaleDateString('ko-KR'), M, H-96);
+
+  const credit='김동하 저자 · 5분에 책 1권 읽기 | freenaag.github.io/korea-brain-power';
+  let cSize=17;
+  ctx.font=`400 ${cSize}px "Gowun Dodum", sans-serif`;
+  while(cSize>12 && ctx.measureText(credit).width>maxW){
+    cSize-=1;
+    ctx.font=`400 ${cSize}px "Gowun Dodum", sans-serif`;
+  }
+  ctx.fillStyle = dark ? '#a19cb8' : '#837c6b';
+  ctx.fillText(credit, M, H-52);
 
   document.getElementById('modalImg').src = canvas.toDataURL('image/png');
   document.getElementById('modalBackdrop').classList.add('open');
