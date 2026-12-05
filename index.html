@@ -527,9 +527,15 @@ document.getElementById('saveBtn').addEventListener('click', ()=>{
   const eLines=countLines(ctx, currentItem.explain, maxW);
   ctx.font='400 23px "Gowun Dodum", sans-serif';
   const aLines=countLines(ctx, actionText, maxW);
-  const contentH=(qLines-1)*54 + 52 + (eLines-1)*38 + 46 + (aLines-1)*36;
-  let qy=214;
-  if(qy+contentH > FOOT_RULE-30) qy=Math.max(176, FOOT_RULE-30-contentH);
+  // 기존 카드의 여백감은 유지하고, 글이 길 때만 위로 밀어 하단 출처와 겹치지 않게 한다
+  let qy=214, ey=480, ay=620;
+  const qEnd=qy+(qLines-1)*54;
+  if(ey<qEnd+60) ey=qEnd+60;
+  const eEnd=ey+(eLines-1)*38;
+  if(ay<eEnd+60) ay=eEnd+60;
+  const aEnd=ay+(aLines-1)*36;
+  const limit=FOOT_RULE-40;
+  if(aEnd>limit){ const shift=aEnd-limit; qy-=shift; ey-=shift; ay-=shift; }
 
   ctx.fillStyle = dark ? '#dd6249' : '#b8402c';
   ctx.font='600 26px "Gowun Batang", serif';
@@ -537,15 +543,15 @@ document.getElementById('saveBtn').addEventListener('click', ()=>{
 
   ctx.fillStyle = dark ? '#ede8f3' : '#241f2c';
   ctx.font='700 38px "Gowun Batang", serif';
-  const qBase=wrapText(ctx, quoteText, M, qy, maxW, 54);
+  wrapText(ctx, quoteText, M, qy, maxW, 54);
 
   ctx.fillStyle = dark ? '#958fa9' : '#6c6577';
   ctx.font='400 25px "Gowun Dodum", sans-serif';
-  const eBase=wrapText(ctx, currentItem.explain, M, qBase+52, maxW, 38);
+  wrapText(ctx, currentItem.explain, M, ey, maxW, 38);
 
   ctx.fillStyle = dark ? '#cda15a' : '#9c722f';
   ctx.font='400 23px "Gowun Dodum", sans-serif';
-  wrapText(ctx, actionText, M, eBase+46, maxW, 36);
+  wrapText(ctx, actionText, M, ay, maxW, 36);
 
   // 하단 구분선 · 날짜 · 저자 출처
   ctx.strokeStyle = dark ? 'rgba(255,255,255,.10)' : 'rgba(30,22,10,.12)';
