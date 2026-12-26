@@ -122,25 +122,113 @@
   .cta:focus-visible{ outline:2px solid var(--text); outline-offset:2px; }
 
   .card{ display:none; }
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  #cardView{ padding:18px 16px 22px; } /* 승인된 preview-comic.html 카드 여백과 동일 */
+
+  /* 오늘의 만화 카드 — preview-comic.html 승인본 그대로 */
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
   .chip{
-    display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px;
-    font-size:12.5px; border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+    display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px;
+    font-size:11.5px; border:1px solid rgba(30,22,10,.14); background:#f8f1e2; color:#231d28;
+    line-height:1.3;
   }
   .chip .hanja{ font-family:"Gowun Batang",serif; font-weight:700; }
   .chip.me .hanja{ color:var(--el-color,var(--accent)); }
-  .chip.today{ color:var(--muted); }
+  .chip.today{ color:#6c6577; }
 
-  .quote{
-    font-family:"Gowun Batang", serif; font-size:21px; line-height:1.62; font-weight:700;
-    text-wrap:balance; margin:2px 0 16px;
+  /* 만화 칸 */
+  .comic{
+    --el:#9c722f; --el-soft:#f6e3c3; --panel:#fbf0da;
+    border:3px solid #231d28; border-radius:16px; overflow:hidden;
+    box-shadow:4px 4px 0 #231d28; background:#fff; color:#231d28;
   }
-  .explain{ font-size:14px; color:var(--muted); line-height:1.65; margin-bottom:16px; }
-  .action{
-    font-size:13.5px; background:var(--surface-2); border-left:3px solid var(--brass);
-    padding:11px 13px; border-radius:9px; margin-bottom:14px; line-height:1.55;
+  .comic .pane{
+    position:relative; isolation:isolate; display:grid; grid-template-columns:53% 1fr; gap:4px;
+    padding:8px 8px 0; align-items:end; min-height:180px;
+    background-color:var(--panel);
+    background-image:radial-gradient(rgba(35,29,40,.13) 1.6px, transparent 1.7px);
+    background-size:11px 11px; background-position:0 0;
   }
-  .source{ font-size:11.5px; color:var(--muted); line-height:1.6; margin-bottom:22px; }
+  .comic .pane::before{ /* 만화식 집중선 살짝 */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-conic-gradient(from 0deg at 42% 55%,
+      rgba(255,255,255,0) 0deg 14deg, rgba(255,255,255,.38) 14deg 15.5deg);
+    opacity:.55;
+  }
+  .comic .hero-wrap{ position:relative; align-self:end; }
+  .comic .hero{
+    display:block; width:112%; max-width:none; height:auto; margin-left:-6%;
+    mix-blend-mode:multiply;
+  }
+  .comic .hero-name{
+    position:absolute; left:0; bottom:6px; z-index:2;
+    font-size:10.5px; font-weight:700; background:var(--el); color:#fff;
+    padding:2px 8px; border-radius:999px; border:2px solid #231d28;
+    transform:rotate(-3deg);
+  }
+  .comic .right-col{ position:relative; z-index:1; align-self:start; display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+  .comic .bubble{
+    position:relative; background:#fff; border:3px solid #231d28; border-radius:18px;
+    padding:9px 11px; font-family:"Gowun Batang",serif; font-weight:700; font-size:15.5px;
+    line-height:1.35; box-shadow:3px 3px 0 #231d28; word-break:keep-all; text-wrap:balance;
+  }
+  .comic .bubble::before{
+    content:""; position:absolute; left:-15px; bottom:14px;
+    border-top:10px solid transparent; border-bottom:10px solid transparent;
+    border-right:17px solid #231d28;
+  }
+  .comic .bubble::after{
+    content:""; position:absolute; left:-9px; bottom:17px;
+    border-top:7px solid transparent; border-bottom:7px solid transparent;
+    border-right:12px solid #fff;
+  }
+  .comic .yell{
+    align-self:flex-start; position:relative; white-space:nowrap;
+    background:var(--el); color:#fff; font-weight:700; font-size:13.5px;
+    padding:4px 10px 4px 8px; border:3px solid #231d28; border-radius:10px;
+    box-shadow:2px 2px 0 #231d28; transform:rotate(-5deg);
+    letter-spacing:.01em; max-width:100%;
+  }
+  .comic .yell::before, .comic .yell::after{ content:"★"; font-size:9px; vertical-align:middle; opacity:.9; margin:0 3px; }
+  .comic .yell::before{ margin-left:0; } .comic .yell::after{ margin-right:0; }
+  .comic .joke{
+    margin:0; padding:11px 14px 9px; font-size:13.5px; line-height:1.55; color:#231d28;
+    border-top:3px solid #231d28; background:#fff; word-break:keep-all;
+  }
+  .comic .joke .laugh{
+    display:inline-block; font-size:10.5px; font-weight:700; color:#fff; background:#231d28;
+    border-radius:6px; padding:1px 6px; margin-right:6px; vertical-align:2px; letter-spacing:.04em;
+  }
+  .comic .mission{
+    margin:0; padding:10px 14px 12px; font-size:13.5px; line-height:1.5; font-weight:700;
+    background:var(--el-soft); border-top:2.5px dashed #231d28; word-break:keep-all;
+  }
+  .comic .mission .mtag{
+    display:inline-block; font-size:11px; font-weight:700; background:var(--el); color:#fff;
+    padding:1px 7px; border-radius:6px; margin-right:6px; vertical-align:2px;
+  }
+
+  /* 구분선 */
+  .divider{ display:flex; align-items:center; gap:10px; margin:20px 2px 12px; color:var(--brass); }
+  .divider::before, .divider::after{ content:""; flex:1; height:1px; background:rgba(156,114,47,.45); }
+  .divider span{ font-family:"Gowun Batang",serif; font-size:12.5px; letter-spacing:.12em; white-space:nowrap; }
+
+  /* 오늘의 한 문장 (원래 확언 원문 그대로 — 카드의 마지막 문장) */
+  .line{
+    background:#fffdf8; border:1px solid rgba(156,114,47,.35); border-left:4px solid #9c722f;
+    border-radius:12px; padding:13px 14px 11px; color:#231d28;
+  }
+  .line blockquote{
+    margin:0 0 8px; font-family:"Gowun Batang",serif; font-weight:700; font-size:17px; line-height:1.6;
+    color:#231d28; word-break:keep-all; text-wrap:balance;
+  }
+  .line .source{ font-size:10.5px; color:#6c6577; line-height:1.5; margin:0; }
+
+  @media (max-width:350px){
+    .comic .pane{ grid-template-columns:1fr; }
+    .comic .right-col{ align-items:flex-start; }
+    .comic .bubble::before{ left:22px; top:-15px; bottom:auto; border-left:10px solid transparent; border-right:10px solid transparent; border-bottom:17px solid #231d28; border-top:0; }
+    .comic .bubble::after{ left:25px; top:-9px; bottom:auto; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:12px solid #fff; border-top:0; }
+  }
 
   .stamp-row{ display:flex; flex-direction:column; align-items:center; gap:10px; margin:6px 0 22px; }
   .stamp{
@@ -262,10 +350,28 @@
       <span class="chip me" id="chipMe"></span>
       <span class="chip today" id="chipToday"></span>
     </div>
-    <div class="quote" id="elQuote"></div>
-    <div class="explain" id="elExplain"></div>
-    <div class="action" id="elAction"></div>
-    <div class="source" id="elSource"></div>
+
+    <section class="comic" id="comic" aria-label="오늘의 만화">
+      <div class="pane">
+        <div class="hero-wrap">
+          <img class="hero" id="heroImg" alt="요소 캐릭터" width="1024" height="1024">
+          <span class="hero-name" id="heroName"></span>
+        </div>
+        <div class="right-col">
+          <div class="bubble" id="bubble"></div>
+          <div class="yell" id="yell"></div>
+        </div>
+      </div>
+      <p class="joke" id="jokeRow"><span class="laugh">ㅋㅋ</span><span id="joke"></span></p>
+      <p class="mission" id="missionRow"><span class="mtag">🎯 오늘의 미션</span><span id="mission"></span></p>
+    </section>
+
+    <div class="divider"><span>오늘의 한 문장</span></div>
+
+    <section class="line" aria-label="오늘의 한 문장 (원문)">
+      <blockquote id="elQuote"></blockquote>
+      <p class="source" id="elSource"></p>
+    </section>
 
     <div class="stamp-row">
       <button class="stamp" id="stampBtn" aria-label="길게 눌러 오늘의 다짐 새기기">
@@ -318,40 +424,36 @@
 <script>
 const DB = {
   "items": [
-    { "id": "mok1", "element": "목", "source": "브리스톨", "text": "새로운 시작 앞에서 망설임 대신 확신을 심는다. 마음의 씨앗이 자라 현실의 나무가 된다.", "explain": "확신을 갖고 시작한 하루가 가장 멀리 뻗어나갑니다.", "action": "오늘 미뤄왔던 일 하나를 지금 바로 시작해보세요." },
-    { "id": "mok2", "element": "목", "source": "브리스톨", "text": "어제의 실패는 뿌리가 아니라 거름이다. 나는 오늘 다시 자란다.", "explain": "지난 실패는 끝이 아니라 다음 성장의 재료입니다.", "action": "어제 아쉬웠던 일 하나를 노트에 적고 배운 점 한 줄을 남겨보세요." },
-    { "id": "mok3", "element": "목", "source": "카네기", "text": "나는 상대의 가능성을 먼저 믿어준다. 그 믿음이 관계를 함께 성장시킨다.", "explain": "상대를 믿어주는 태도가 결국 나의 관계도 키웁니다.", "action": "오늘 누군가에게 '너라면 잘할 거야'라고 말해보세요." },
-    { "id": "mok4", "element": "목", "source": "브리스톨", "text": "마음속에 그린 미래의 모습이 오늘의 첫걸음을 이끈다.", "explain": "선명한 그림이 있어야 방향이 생깁니다.", "action": "1년 뒤 원하는 내 모습을 한 문장으로 적어보세요." },
-    { "id": "mok5", "element": "목", "source": "카네기", "text": "상대의 관점을 유연하게 받아들이는 태도가 나를 더 크게 만든다.", "explain": "다른 의견을 받아들일 여유가 곧 성장의 폭입니다.", "action": "오늘 의견 충돌이 생기면 상대 입장을 먼저 한 번 되짚어보세요." },
-    { "id": "mok6", "element": "목", "source": "브리스톨", "text": "확신은 뿌리이고 행동은 줄기다. 오늘 한 뼘 더 뻗어나간다.", "explain": "확신이 단단할수록 행동도 자연스레 따라옵니다.", "action": "오늘 목표를 향한 작은 행동 한 가지를 실행해보세요." },
-
-    { "id": "hwa1", "element": "화", "source": "브리스톨", "text": "강렬히 원하면 온 마음이 그것을 향해 움직인다.", "explain": "간절함은 흩어진 에너지를 한 방향으로 모읍니다.", "action": "오늘 가장 원하는 것 하나를 소리 내어 말해보세요." },
-    { "id": "hwa2", "element": "화", "source": "브리스톨", "text": "두려움의 불씨를 확신의 불꽃으로 바꾼다.", "explain": "두려움도 방향을 바꾸면 추진력이 됩니다.", "action": "지금 망설이게 하는 걱정 하나를 종이에 적고 줄을 그어보세요." },
-    { "id": "hwa3", "element": "화", "source": "카네기", "text": "진심에서 우러난 칭찬 한마디가 상대의 하루를 밝힌다.", "explain": "작은 칭찬 하나가 관계에 온기를 더합니다.", "action": "오늘 만나는 사람에게 진심 어린 칭찬을 한 마디 건네보세요." },
-    { "id": "hwa4", "element": "화", "source": "브리스톨", "text": "나는 이미 해낸 사람처럼 오늘을 뜨겁게 산다.", "explain": "결과를 미리 느끼는 태도가 실제 실행력을 끌어올립니다.", "action": "목표를 이룬 나의 모습을 30초간 구체적으로 상상해보세요." },
-    { "id": "hwa5", "element": "화", "source": "카네기", "text": "내가 먼저 웃어 보이면 분위기 전체가 지펴진다.", "explain": "먼저 건네는 미소가 관계의 온도를 올립니다.", "action": "오늘 첫 인사를 웃는 얼굴로 먼저 건네보세요." },
-    { "id": "hwa6", "element": "화", "source": "브리스톨", "text": "망설이는 순간을 태워버리고 지금 행동한다.", "explain": "타이밍을 미루는 순간 에너지도 함께 식습니다.", "action": "미뤄둔 연락이나 결정 하나를 지금 바로 처리해보세요." },
-
-    { "id": "to1", "element": "토", "source": "카네기", "text": "비난하지 않고 이해하려는 태도가 관계의 뿌리를 단단하게 한다.", "explain": "이해는 신뢰라는 땅을 다지는 힘입니다.", "action": "오늘 누군가를 탓하고 싶을 때, 이유를 먼저 물어보세요." },
-    { "id": "to2", "element": "토", "source": "브리스톨", "text": "흔들리지 않는 믿음은 어떤 풍파도 견디는 땅이 된다.", "explain": "굳건한 믿음이 있어야 위기에도 무너지지 않습니다.", "action": "오늘 스스로에게 '나는 흔들리지 않는다'라고 세 번 말해보세요." },
-    { "id": "to3", "element": "토", "source": "카네기", "text": "상대의 이름을 기억하고 불러주는 것만으로 신뢰가 쌓인다.", "explain": "작은 관심의 표현이 큰 신뢰로 돌아옵니다.", "action": "오늘 만나는 사람의 이름을 대화 중 한 번 불러보세요." },
-    { "id": "to4", "element": "토", "source": "카네기", "text": "다름을 인정하는 순간 갈등은 조화로 바뀐다.", "explain": "차이를 인정하는 태도가 관계를 부드럽게 만듭니다.", "action": "의견이 다른 사람에게 '그럴 수도 있겠다'고 말해보세요." },
-    { "id": "to5", "element": "토", "source": "브리스톨", "text": "조급함을 내려놓고 꾸준한 믿음으로 오늘을 다진다.", "explain": "꾸준함이 쌓여야 단단한 결과가 됩니다.", "action": "오늘 계획한 일을 서두르지 말고 순서대로 하나씩 해보세요." },
-    { "id": "to6", "element": "토", "source": "카네기", "text": "진심 어린 관심은 백 마디 설득보다 강하다.", "explain": "설득보다 앞서는 것은 진심 어린 관심입니다.", "action": "오늘 누군가의 이야기를 끝까지 들어보세요." },
-
-    { "id": "geum1", "element": "금", "source": "브리스톨", "text": "흔들리는 마음을 정리하고 하나의 확신만 남긴다.", "explain": "생각이 많을수록 실행은 늦어집니다.", "action": "고민 중인 일 하나를 골라 오늘 결정을 내려보세요." },
-    { "id": "geum2", "element": "금", "source": "카네기", "text": "논쟁에서 이기려 하지 않고 관계에서 이긴다.", "explain": "옳고 그름보다 관계가 오래 남습니다.", "action": "오늘 논쟁이 생기면 한 발 먼저 물러서보세요." },
-    { "id": "geum3", "element": "금", "source": "브리스톨", "text": "명확한 목표가 흐트러진 생각을 벤다.", "explain": "목표가 분명하면 불필요한 고민이 줄어듭니다.", "action": "오늘 할 일 중 가장 중요한 한 가지만 정해보세요." },
-    { "id": "geum4", "element": "금", "source": "카네기", "text": "잘못을 지적하기 전에 먼저 스스로를 돌아본다.", "explain": "자기 성찰이 앞서야 지적도 힘을 갖습니다.", "action": "누군가를 지적하기 전, 나의 실수는 없었는지 먼저 살펴보세요." },
-    { "id": "geum5", "element": "금", "source": "브리스톨", "text": "결단은 짧고 후회는 없다. 오늘 마음을 정한다.", "explain": "빠른 결단이 망설임으로 인한 손실을 줄입니다.", "action": "미뤄왔던 결정을 오늘 안에 내려보세요." },
-    { "id": "geum6", "element": "금", "source": "카네기", "text": "예의와 존중은 관계를 지키는 가장 단단한 원칙이다.", "explain": "예의는 관계를 지키는 최소한이자 최선의 원칙입니다.", "action": "오늘 가까운 사람에게 평소보다 정중하게 말해보세요." },
-
-    { "id": "su1", "element": "수", "source": "카네기", "text": "말하기 전에 먼저 듣는다. 경청이 가장 깊은 지혜다.", "explain": "잘 듣는 것이 가장 깊은 지혜의 표현입니다.", "action": "오늘 대화에서 내가 말하는 시간보다 듣는 시간을 늘려보세요." },
-    { "id": "su2", "element": "수", "source": "브리스톨", "text": "잠재의식은 고요할 때 가장 크게 말한다.", "explain": "조용한 시간이 내면의 목소리를 키웁니다.", "action": "오늘 하루 5분, 아무것도 하지 않고 조용히 앉아보세요." },
-    { "id": "su3", "element": "수", "source": "카네기", "text": "상대의 마음을 먼저 헤아리면 대화의 물꼬가 트인다.", "explain": "공감이 먼저일 때 대화가 자연스럽게 흐릅니다.", "action": "대화 전, 상대가 지금 어떤 기분일지 먼저 생각해보세요." },
-    { "id": "su4", "element": "수", "source": "브리스톨", "text": "흐르는 물처럼 확신도 막히지 않고 흘러야 이루어진다.", "explain": "확신이 정체되지 않고 흘러야 결과로 이어집니다.", "action": "오늘 목표를 향해 멈춰있던 일을 다시 움직여보세요." },
-    { "id": "su5", "element": "수", "source": "카네기", "text": "진심으로 귀 기울이는 사람 곁에 사람이 모인다.", "explain": "경청하는 사람에게 신뢰와 사람이 함께 모입니다.", "action": "오늘 한 사람의 이야기에 온전히 집중해보세요." },
-    { "id": "su6", "element": "수", "source": "브리스톨", "text": "깊은 밤 되새긴 믿음이 새벽의 행동이 된다.", "explain": "잠들기 전 되새긴 믿음이 다음 날 행동으로 이어집니다.", "action": "자기 전, 오늘 하루 감사했던 일 한 가지를 떠올려보세요." }
+    {"id": "mok1", "element": "목", "source": "브리스톨", "text": "새로운 시작 앞에서 망설임 대신 확신을 심는다. 마음의 씨앗이 자라 현실의 나무가 된다.", "explain": "확신을 갖고 시작한 하루가 가장 멀리 뻗어나갑니다.", "action": "오늘 미뤄왔던 일 하나를 지금 바로 시작해보세요.", "bubble": "씨앗 하나 심어 볼까? 지금!", "joke": "망설이는 사이 씨앗은 화분에서 벌써 하품 중.", "mission": "미뤄 둔 일 하나에 '3, 2, 1!' 하고 물 주듯 시작하기.", "yell": "새싹 만세!"},
+    {"id": "mok2", "element": "목", "source": "브리스톨", "text": "어제의 실패는 뿌리가 아니라 거름이다. 나는 오늘 다시 자란다.", "explain": "지난 실패는 끝이 아니라 다음 성장의 재료입니다.", "action": "어제 아쉬웠던 일 하나를 노트에 적고 배운 점 한 줄을 남겨보세요.", "bubble": "거름은 냄새나도 잘 큰다!", "joke": "어제의 삽질도 거름이 되면 오늘 나무가 쑥쑥.", "mission": "어제 아쉬웠던 일 하나를 떠올리고 '비료!' 하고 웃어 넘기기.", "yell": "쑥쑥 자란다!"},
+    {"id": "mok3", "element": "목", "source": "카네기", "text": "나는 상대의 가능성을 먼저 믿어준다. 그 믿음이 관계를 함께 성장시킨다.", "explain": "상대를 믿어주는 태도가 결국 나의 관계도 키웁니다.", "action": "오늘 누군가에게 '너라면 잘할 거야'라고 말해보세요.", "bubble": "너라면 잘할 거야, 진짜!", "joke": "내가 먼저 믿어 주면 상대도 슬며시 물을 먹는다.", "mission": "오늘 한 사람에게 '너라면 잘할 거야!' 하고 말해 주기.", "yell": "믿어! 잘해!"},
+    {"id": "mok4", "element": "목", "source": "브리스톨", "text": "마음속에 그린 미래의 모습이 오늘의 첫걸음을 이끈다.", "explain": "선명한 그림이 있어야 방향이 생깁니다.", "action": "1년 뒤 원하는 내 모습을 한 문장으로 적어보세요.", "bubble": "1년 뒤의 나, 사진 찍어 둬!", "joke": "머릿속에 지도가 없으면 발도 어디로 갈지 모른다.", "mission": "1년 뒤 원하는 내 모습을 한 문장으로 적어 눈에 잘 보이는 곳에 붙이기.", "yell": "그림 먼저!"},
+    {"id": "mok5", "element": "목", "source": "카네기", "text": "상대의 관점을 유연하게 받아들이는 태도가 나를 더 크게 만든다.", "explain": "다른 의견을 받아들일 여유가 곧 성장의 폭입니다.", "action": "오늘 의견 충돌이 생기면 상대 입장을 먼저 한 번 되짚어보세요.", "bubble": "그렇게 볼 수도 있겠네!", "joke": "고집 대신 고개를 끄덕이면 마음의 키가 한 뼘 큰다.", "mission": "오늘 다른 의견 하나에 '오, 그렇구나!' 하고 한 번 더 물어보기.", "yell": "끄덕끄덕!"},
+    {"id": "mok6", "element": "목", "source": "브리스톨", "text": "확신은 뿌리이고 행동은 줄기다. 오늘 한 뼘 더 뻗어나간다.", "explain": "확신이 단단할수록 행동도 자연스레 따라옵니다.", "action": "오늘 목표를 향한 작은 행동 한 가지를 실행해보세요.", "bubble": "뿌리 튼튼, 줄기 쑥쑥!", "joke": "뿌리만 있고 줄기가 없으면 화분 속 유령 나무가 된다.", "mission": "목표를 향한 작은 행동 하나를 지금 당장 실행하기.", "yell": "한 뼘 더!"},
+    {"id": "hwa1", "element": "화", "source": "브리스톨", "text": "강렬히 원하면 온 마음이 그것을 향해 움직인다.", "explain": "간절함은 흩어진 에너지를 한 방향으로 모읍니다.", "action": "오늘 가장 원하는 것 하나를 소리 내어 말해보세요.", "bubble": "지금 제일 갖고 싶은 게 뭐야?", "joke": "원하는 걸 입 밖으로 꺼내면 귀와 발이 따라온다.", "mission": "가장 원하는 것 하나를 소리 내어 말해 보기.", "yell": "활활 타올라!"},
+    {"id": "hwa2", "element": "화", "source": "브리스톨", "text": "두려움의 불씨를 확신의 불꽃으로 바꾼다.", "explain": "두려움도 방향을 바꾸면 추진력이 됩니다.", "action": "지금 망설이게 하는 걱정 하나를 종이에 적고 줄을 그어보세요.", "bubble": "걱정아, 이리 와서 타 버려!", "joke": "무서워서 떨던 불씨도 방향을 바꾸면 캠프파이어.", "mission": "망설이게 하는 걱정 하나를 종이에 적고 굵게 줄 긋기.", "yell": "불꽃이다!"},
+    {"id": "hwa3", "element": "화", "source": "카네기", "text": "진심에서 우러난 칭찬 한마디가 상대의 하루를 밝힌다.", "explain": "작은 칭찬 하나가 관계에 온기를 더합니다.", "action": "오늘 만나는 사람에게 진심 어린 칭찬을 한 마디 건네보세요.", "bubble": "오늘 그거 진짜 멋졌어요!", "joke": "칭찬 한마디는 다른 사람의 하루에 전등을 켜는 일.", "mission": "오늘 만나는 사람에게 진심 어린 칭찬 한마디 건네기.", "yell": "최고최고!"},
+    {"id": "hwa4", "element": "화", "source": "브리스톨", "text": "나는 이미 해낸 사람처럼 오늘을 뜨겁게 산다.", "explain": "결과를 미리 느끼는 태도가 실제 실행력을 끌어올립니다.", "action": "목표를 이룬 나의 모습을 30초간 구체적으로 상상해보세요.", "bubble": "해낸 나, 지금 등장!", "joke": "이미 성공한 주인공처럼 굴면 현실도 대본을 따라온다.", "mission": "목표를 이룬 내 모습을 30초간 상상하고 활짝 웃어 보기.", "yell": "주인공 나야!"},
+    {"id": "hwa5", "element": "화", "source": "카네기", "text": "내가 먼저 웃어 보이면 분위기 전체가 지펴진다.", "explain": "먼저 건네는 미소가 관계의 온도를 올립니다.", "action": "오늘 첫 인사를 웃는 얼굴로 먼저 건네보세요.", "bubble": "안녕하세요! 하하하!", "joke": "내가 먼저 웃으면 방 안 온도가 금세 후끈 올라간다.", "mission": "오늘 첫 인사를 활짝 웃는 얼굴로 먼저 건네기.", "yell": "하하하!"},
+    {"id": "hwa6", "element": "화", "source": "브리스톨", "text": "망설이는 순간을 태워버리고 지금 행동한다.", "explain": "타이밍을 미루는 순간 에너지도 함께 식습니다.", "action": "미뤄둔 연락이나 결정 하나를 지금 바로 처리해보세요.", "bubble": "망설임? 태워! 지금!", "joke": "미루면 불씨도 꺼지고, 지금 하면 활활 탄다.", "mission": "미뤄 둔 연락이나 결정 하나를 1분 안에 처리하기.", "yell": "지금 당장!"},
+    {"id": "to1", "element": "토", "source": "카네기", "text": "비난하지 않고 이해하려는 태도가 관계의 뿌리를 단단하게 한다.", "explain": "이해는 신뢰라는 땅을 다지는 힘입니다.", "action": "오늘 누군가를 탓하고 싶을 때, 이유를 먼저 물어보세요.", "bubble": "화내기 전에 이유부터 물어보자.", "joke": "탓하면 땅이 갈라지고, 이해하면 땅이 단단해진다.", "mission": "오늘 누군가를 탓하고 싶을 때 '왜 그랬어?' 먼저 물어보기.", "yell": "다져 다져!"},
+    {"id": "to2", "element": "토", "source": "브리스톨", "text": "흔들리지 않는 믿음은 어떤 풍파도 견디는 땅이 된다.", "explain": "굳건한 믿음이 있어야 위기에도 무너지지 않습니다.", "action": "오늘 스스로에게 '나는 흔들리지 않는다'라고 세 번 말해보세요.", "bubble": "바람 불어도 나는 안 밀려.", "joke": "산을 옮기는 힘보다 바람에 안 흔들리는 배짱.", "mission": "스스로에게 '나는 흔들리지 않아' 세 번 말하기.", "yell": "듬직하다!"},
+    {"id": "to3", "element": "토", "source": "카네기", "text": "상대의 이름을 기억하고 불러주는 것만으로 신뢰가 쌓인다.", "explain": "작은 관심의 표현이 큰 신뢰로 돌아옵니다.", "action": "오늘 만나는 사람의 이름을 대화 중 한 번 불러보세요.", "bubble": "○○님, 이름 잘 들리나요?", "joke": "이름을 불러 주면 그 사람 마음의 문이 살그머니 열린다.", "mission": "오늘 만나는 사람의 이름을 대화 중에 한 번 불러 보기.", "yell": "이름 불러!"},
+    {"id": "to4", "element": "토", "source": "카네기", "text": "다름을 인정하는 순간 갈등은 조화로 바뀐다.", "explain": "차이를 인정하는 태도가 관계를 부드럽게 만듭니다.", "action": "의견이 다른 사람에게 '그럴 수도 있겠다'고 말해보세요.", "bubble": "그럴 수도 있지!", "joke": "우리가 다르니 매운 떡볶이와 달콤한 아이스크림이 같이 산다.", "mission": "생각이 다른 사람에게 '그럴 수도 있겠다' 하고 말해 보기.", "yell": "앗, 알겠어!"},
+    {"id": "to5", "element": "토", "source": "브리스톨", "text": "조급함을 내려놓고 꾸준한 믿음으로 오늘을 다진다.", "explain": "꾸준함이 쌓여야 단단한 결과가 됩니다.", "action": "오늘 계획한 일을 서두르지 말고 순서대로 하나씩 해보세요.", "bubble": "천천히, 그래도 꾸준히!", "joke": "서두르면 흙이 날리고, 천천히 다지면 성이 지어진다.", "mission": "오늘 할 일을 순서대로 하나씩 차분히 해 보기.", "yell": "천천히 가자!"},
+    {"id": "to6", "element": "토", "source": "카네기", "text": "진심 어린 관심은 백 마디 설득보다 강하다.", "explain": "설득보다 앞서는 것은 진심 어린 관심입니다.", "action": "오늘 누군가의 이야기를 끝까지 들어보세요.", "bubble": "그 얘기, 더 들어 볼게요.", "joke": "백 마디 설득보다 '그래서요?' 한 마디가 더 세다.", "mission": "오늘 누군가의 이야기를 끝까지 들어 주기.", "yell": "듣는 중!"},
+    {"id": "geum1", "element": "금", "source": "브리스톨", "text": "흔들리는 마음을 정리하고 하나의 확신만 남긴다.", "explain": "생각이 많을수록 실행은 늦어집니다.", "action": "고민 중인 일 하나를 골라 오늘 결정을 내려보세요.", "bubble": "선택은 하나! 나머지 삭제!", "joke": "고민이 백 개면 발이 백 개여도 한 발짝도 못 간다.", "mission": "고민 중인 일 하나를 골라 오늘 딱 결정하기.", "yell": "하나만!"},
+    {"id": "geum2", "element": "금", "source": "카네기", "text": "논쟁에서 이기려 하지 않고 관계에서 이긴다.", "explain": "옳고 그름보다 관계가 오래 남습니다.", "action": "오늘 논쟁이 생기면 한 발 먼저 물러서보세요.", "bubble": "내가 졌다! 그래서 네가 이겼다!", "joke": "말에서 이기면 방이 조용해지고 마음이 작아진다.", "mission": "오늘 논쟁이 생기면 한 발 먼저 물러서기.", "yell": "관계 승리!"},
+    {"id": "geum3", "element": "금", "source": "브리스톨", "text": "명확한 목표가 흐트러진 생각을 벤다.", "explain": "목표가 분명하면 불필요한 고민이 줄어듭니다.", "action": "오늘 할 일 중 가장 중요한 한 가지만 정해보세요.", "bubble": "오늘의 목표는 이거 하나!", "joke": "목표가 없으면 생각들이 산으로 소풍 간다.", "mission": "오늘 할 일 중 가장 중요한 한 가지에 동그라미 치기.", "yell": "칼같이!"},
+    {"id": "geum4", "element": "금", "source": "카네기", "text": "잘못을 지적하기 전에 먼저 스스로를 돌아본다.", "explain": "자기 성찰이 앞서야 지적도 힘을 갖습니다.", "action": "누군가를 지적하기 전, 나의 실수는 없었는지 먼저 살펴보세요.", "bubble": "잠깐, 나는 잘했나?", "joke": "남을 가리키는 손가락, 하나는 나를 가리킨다.", "mission": "지적하기 전에 '내 실수는 없었나?' 한 번 살펴보기.", "yell": "거울 봐!"},
+    {"id": "geum5", "element": "금", "source": "브리스톨", "text": "결단은 짧고 후회는 없다. 오늘 마음을 정한다.", "explain": "빠른 결단이 망설임으로 인한 손실을 줄입니다.", "action": "미뤄왔던 결정을 오늘 안에 내려보세요.", "bubble": "결정! 3, 2, 1, 짠!", "joke": "고민 3일보다 결정 3초가 몸도 마음도 가볍다.", "mission": "미뤄 온 결정 하나를 오늘 안에 내리기.", "yell": "정했다!"},
+    {"id": "geum6", "element": "금", "source": "카네기", "text": "예의와 존중은 관계를 지키는 가장 단단한 원칙이다.", "explain": "예의는 관계를 지키는 최소한이자 최선의 원칙입니다.", "action": "오늘 가까운 사람에게 평소보다 정중하게 말해보세요.", "bubble": "감사합니다, 고맙습니다!", "joke": "예의는 관계의 안전벨트, 매일 매는 습관.", "mission": "가까운 사람에게 평소보다 한 층 정중하게 말하기.", "yell": "예의 바르게!"},
+    {"id": "su1", "element": "수", "source": "카네기", "text": "말하기 전에 먼저 듣는다. 경청이 가장 깊은 지혜다.", "explain": "잘 듣는 것이 가장 깊은 지혜의 표현입니다.", "action": "오늘 대화에서 내가 말하는 시간보다 듣는 시간을 늘려보세요.", "bubble": "쉿, 일단 들어 볼게요.", "joke": "입은 하나, 귀는 둘. 두 배로 듣기 위해서다.", "mission": "오늘 대화에서 내가 말하는 시간을 반으로 줄이기.", "yell": "듣자 듣자!"},
+    {"id": "su2", "element": "수", "source": "브리스톨", "text": "잠재의식은 고요할 때 가장 크게 말한다.", "explain": "조용한 시간이 내면의 목소리를 키웁니다.", "action": "오늘 하루 5분, 아무것도 하지 않고 조용히 앉아보세요.", "bubble": "조용히, 5분만 멍때리기.", "joke": "시끄러우면 마음도 귀를 막고, 조용하면 속마음이 속삭인다.", "mission": "오늘 5분, 아무것도 안 하고 가만히 앉아 있기.", "yell": "쉬잇, 고요!"},
+    {"id": "su3", "element": "수", "source": "카네기", "text": "상대의 마음을 먼저 헤아리면 대화의 물꼬가 트인다.", "explain": "공감이 먼저일 때 대화가 자연스럽게 흐릅니다.", "action": "대화 전, 상대가 지금 어떤 기분일지 먼저 생각해보세요.", "bubble": "지금 기분이 어떠세요?", "joke": "물길을 먼저 터 주면 대화가 첨벙척 흘러간다.", "mission": "대화 전에 상대가 지금 어떤 기분일지 먼저 생각하기.", "yell": "첨벙첨벙!"},
+    {"id": "su4", "element": "수", "source": "브리스톨", "text": "흐르는 물처럼 확신도 막히지 않고 흘러야 이루어진다.", "explain": "확신이 정체되지 않고 흘러야 결과로 이어집니다.", "action": "오늘 목표를 향해 멈춰있던 일을 다시 움직여보세요.", "bubble": "막혔으면 돌아가서 흘러!", "joke": "고인 물은 썩지만, 흐르는 물은 바다에 닿는다.", "mission": "멈춰 있던 일 하나를 오늘 살짝 다시 움직여 보기.", "yell": "흘러흘러!"},
+    {"id": "su5", "element": "수", "source": "카네기", "text": "진심으로 귀 기울이는 사람 곁에 사람이 모인다.", "explain": "경청하는 사람에게 신뢰와 사람이 함께 모입니다.", "action": "오늘 한 사람의 이야기에 온전히 집중해보세요.", "bubble": "얘기해요, 다 들을게요!", "joke": "잘 듣는 사람 곁에는 의자가 저절로 모인다.", "mission": "오늘 한 사람의 이야기에 온전히 집중하기.", "yell": "여기 앉아!"},
+    {"id": "su6", "element": "수", "source": "브리스톨", "text": "깊은 밤 되새긴 믿음이 새벽의 행동이 된다.", "explain": "잠들기 전 되새긴 믿음이 다음 날 행동으로 이어집니다.", "action": "자기 전, 오늘 하루 감사했던 일 한 가지를 떠올려보세요.", "bubble": "오늘 고마운 일, 뭐였지?", "joke": "밤에 되새긴 씨앗이 아침이면 발이 되어 움직인다.", "mission": "자기 전, 감사했던 일 한 가지를 떠올리고 자기.", "yell": "내일도 굿!"}
   ]
 };
 
@@ -361,6 +463,14 @@ const BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','�
 const ELEMENT_HANJA = {"목":"木","화":"火","토":"土","금":"金","수":"水"};
 const ELEMENT_LABEL = {"목":"성장·시작","화":"열정·실행","토":"신뢰·조화","금":"결단·원칙","수":"지혜·성찰"};
 const ELEMENT_TOKEN = {"목":"--el-mok","화":"--el-hwa","토":"--el-to","금":"--el-geum","수":"--el-su"};
+/* 오행 만화 캐릭터 · 테마 색 (preview-comic.html 승인값과 동일) */
+const ELEMENT_META = {
+  "목": { el:"#3f7d4a", soft:"#dff2d8", panel:"#eaf7e2", name:"새싹이", img:"assets/comic/mok.png", alt:"새싹 나무 캐릭터" },
+  "화": { el:"#c9431f", soft:"#ffe1cb", panel:"#fff0e2", name:"불꽃이", img:"assets/comic/hwa.png", alt:"불꽃 캐릭터" },
+  "토": { el:"#9c722f", soft:"#f6e3c3", panel:"#fbf0da", name:"흙둥이", img:"assets/comic/to.png", alt:"흙덩이 캐릭터" },
+  "금": { el:"#596273", soft:"#e3e8f0", panel:"#eef1f6", name:"번쩍이", img:"assets/comic/geum.png", alt:"금화 기사 캐릭터" },
+  "수": { el:"#2f6fb8", soft:"#d9e8fb", panel:"#e7f2fd", name:"물방울이", img:"assets/comic/su.png", alt:"물방울 캐릭터" }
+};
 
 function utcDays(y,m,d){ return Math.floor(Date.UTC(y,m-1,d)/86400000); }
 const ANCHOR_DAYS = utcDays(1900,1,1); // 1900-01-01 = 갑술일(index 10), 실제 만세력 대조 검증됨
@@ -385,16 +495,17 @@ function todayKey(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth(
 function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
-let currentItem=null, currentElement=null, currentDayPillar=null, currentTodayPillar=null;
+let currentItem=null, currentElement=null, currentDayPillar=null, currentTodayPillar=null, currentName="", currentSourceLine="";
 
 function elChip(el, ganji, labelPrefix, asMe){
   const hanja = ELEMENT_HANJA[el];
-  const style = asMe ? ` style="--el-color:var(${ELEMENT_TOKEN[el]})"` : '';
+  const style = asMe ? ` style="--el-color:${ELEMENT_META[el].el}"` : '';
   return `<span class="hanja"${style}>${hanja}</span> ${labelPrefix} ${ganji} · ${el}(${ELEMENT_LABEL[el]})`;
 }
 
 function showCard(){
   const name = document.getElementById('fName').value.trim() || "당신";
+  currentName = name;
   const yVal = document.getElementById('fDateY').value;
   const mVal = document.getElementById('fDateM').value;
   const dVal = document.getElementById('fDateD').value;
@@ -412,11 +523,24 @@ function showCard(){
   const pool = DB.items.filter(i=>i.element===currentElement);
   currentItem = pool[tpIdx % pool.length];
 
+  const meta = ELEMENT_META[currentElement];
+  const comic = document.getElementById('comic');
+  comic.style.setProperty('--el', meta.el);
+  comic.style.setProperty('--el-soft', meta.soft);
+  comic.style.setProperty('--panel', meta.panel);
+
   document.getElementById('chipMe').innerHTML = elChip(currentElement, currentDayPillar.ganji, `${name}님의 일주`, true);
   document.getElementById('chipToday').innerHTML = elChip(currentTodayPillar.element, currentTodayPillar.ganji, '오늘의 우주 기운', false);
-  document.getElementById('elQuote').textContent = `"${currentItem.text}"`;
-  document.getElementById('elExplain').textContent = currentItem.explain;
-  document.getElementById('elAction').textContent = "🌱 오늘의 실천: " + currentItem.action;
+
+  const heroImg = document.getElementById('heroImg');
+  heroImg.src = meta.img;
+  heroImg.alt = meta.alt;
+  document.getElementById('heroName').textContent = meta.name;
+  document.getElementById('bubble').textContent = currentItem.bubble;
+  document.getElementById('yell').textContent = currentItem.yell;
+  document.getElementById('joke').textContent = currentItem.joke;
+  document.getElementById('mission').textContent = currentItem.mission;
+  document.getElementById('elQuote').textContent = `“${currentItem.text}”`;
 
   let sourceLine = `영감 출처: ${currentItem.source} · 확언 콘텐츠는 원문 인용이 아닌 재구성 문장입니다.`;
   const timeUnknown = document.getElementById('fUnknown').checked;
@@ -427,6 +551,7 @@ function showCard(){
     sourceLine = `시주: ${hp.ganji}(${hp.element}) · ` + sourceLine;
   }
   document.getElementById('elSource').textContent = sourceLine;
+  currentSourceLine = sourceLine;
 
   document.getElementById('formView').style.display='none';
   document.getElementById('cardView').style.display='block';
@@ -568,98 +693,313 @@ document.querySelectorAll('.author-link').forEach(a=>{
   });
 });
 
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){
-  let line='', curY=y, lastY=y;
-  for(const ch of text.split('')){
-    const test=line+ch;
-    if(ctx.measureText(test).width>maxWidth && line!==''){ ctx.fillText(line,x,curY); lastY=curY; line=ch; curY+=lineHeight; }
-    else line=test;
+/* ---------- 카드 이미지(캔버스) 저장: 만화 카드 전체를 그린다 ---------- */
+function cvRoundRect(ctx,x,y,w,h,r){
+  const rr=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y);
+  ctx.arcTo(x+w,y,x+w,y+h,rr);
+  ctx.arcTo(x+w,y+h,x,y+h,rr);
+  ctx.arcTo(x,y+h,x,y,rr);
+  ctx.arcTo(x,y,x+w,y,rr);
+  ctx.closePath();
+}
+function wrapLinesFlow(ctx,text,firstWidth,restWidth){
+  const words=String(text).split(' ');
+  const lines=[]; let line='', limit=firstWidth;
+  const push=()=>{ lines.push(line); line=''; limit=restWidth; };
+  for(const w of words){
+    const test=line ? line+' '+w : w;
+    if(ctx.measureText(test).width<=limit){ line=test; continue; }
+    if(line) push();
+    if(ctx.measureText(w).width<=limit){ line=w; continue; }
+    let part='';
+    for(const ch of Array.from(w)){
+      if(ctx.measureText(part+ch).width>limit && part){ lines.push(part); part=ch; limit=restWidth; }
+      else part+=ch;
+    }
+    line=part;
   }
-  ctx.fillText(line,x,curY); lastY=curY;
-  return lastY;
+  if(line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+function wrapLines(ctx,text,maxWidth){ return wrapLinesFlow(ctx,text,maxWidth,maxWidth); }
+function wrapLinesFirst(ctx,text,firstWidth,restWidth){ return wrapLinesFlow(ctx,text,firstWidth,restWidth); }
+function drawLines(ctx,lines,x,baseline,lh){
+  lines.forEach((ln,i)=>ctx.fillText(ln, x, baseline + i*lh));
+  return baseline + (lines.length-1)*lh;
 }
 
-function countLines(ctx,text,maxWidth){
-  let line='', n=1;
-  for(const ch of text.split('')){
-    const test=line+ch;
-    if(ctx.measureText(test).width>maxWidth && line!==''){ n++; line=ch; }
-    else line=test;
+function renderComicCard(heroImg){
+  const canvas=document.getElementById('renderCanvas');
+  const ctx=canvas.getContext('2d');
+  const mctx=document.createElement('canvas').getContext('2d');
+  const W=800, M=52, inner=W-M*2;
+  const meta=ELEMENT_META[currentElement];
+  const INK='#231d28', MUTED='#6c6577', BRASS='#9c722f';
+  const FONT_HAND='"Gowun Dodum", sans-serif', FONT_SERIF='"Gowun Batang", serif';
+
+  /* 1) 칩 두 개 */
+  const chipMeHanja=ELEMENT_HANJA[currentElement];
+  const chipMeText=`${currentName||'당신'}님의 일주 ${currentDayPillar.ganji} · ${currentElement}(${ELEMENT_LABEL[currentElement]})`;
+  const chipTodayHanja=ELEMENT_HANJA[currentTodayPillar.element];
+  const chipTodayText=`오늘의 우주 기운 ${currentTodayPillar.ganji} · ${currentTodayPillar.element}(${ELEMENT_LABEL[currentTodayPillar.element]})`;
+  let chipSize=21;
+  const chipStr1=`${chipMeHanja} ${chipMeText}`, chipStr2=`${chipTodayHanja} ${chipTodayText}`;
+  const chipW=(s)=>{ mctx.font=`700 ${chipSize}px ${FONT_SERIF}`; return Math.ceil(mctx.measureText(s).width)+34; };
+  while(chipSize>14 && (chipW(chipStr1)>inner || chipW(chipStr2)>inner)) chipSize-=1;
+  const chip1W=Math.min(inner,chipW(chipStr1)), chip2W=Math.min(inner,chipW(chipStr2));
+  const chipH=44, chipGap=8;
+  const chipsOneRow=(chip1W+chipGap+chip2W)<=inner;
+  const chipsBlockH=chipsOneRow?chipH:(chipH*2+chipGap);
+  const chipsTop=64;
+  const chips=[{str:chipStr1,color:meta.el,w:chip1W},{str:chipStr2,color:MUTED,w:chip2W}];
+
+  /* 2) 만화 칸 */
+  const comicY=chipsTop+chipsBlockH+26;
+  const paneH=372, panePad=16, gap=8;
+  const leftW=Math.round((inner-panePad*2)*0.53);
+  const rightX=M+panePad+leftW+gap;
+  const rightW=M+inner-panePad-rightX;
+
+  const BUBBLE_FONT=`700 30px ${FONT_SERIF}`;
+  const bPadX=20, bPadY=16, bLh=41;
+  mctx.font=BUBBLE_FONT;
+  const bubbleLines=wrapLines(mctx, currentItem.bubble, rightW-2*bPadX-6);
+  const bubbleH=bubbleLines.length*bLh+bPadY*2;
+  const bubbleY=comicY+panePad+8;
+  const yellFont=`700 25px ${FONT_HAND}`;
+  mctx.font=yellFont;
+  const yellStr='★ '+currentItem.yell+' ★';
+  const yellW=Math.min(rightW,Math.ceil(mctx.measureText(yellStr).width)+30);
+  const yellH=48, yellY=bubbleY+bubbleH+22;
+
+  const jokeFont=`400 27px ${FONT_HAND}`;
+  const laughFont=`700 19px ${FONT_HAND}`;
+  mctx.font=laughFont;
+  const laughW=Math.ceil(mctx.measureText('ㅋㅋ').width)+18;
+  const JOKE_PADX=24, JOKE_LH=41;
+  mctx.font=jokeFont;
+  const jokeW=inner-JOKE_PADX*2;
+  const jokeLines=wrapLinesFirst(mctx,currentItem.joke,jokeW-laughW-10,jokeW);
+  const jokeY=comicY+paneH;
+  const jokeH=3+16+jokeLines.length*JOKE_LH+12;
+
+  const missionFont=`700 27px ${FONT_HAND}`;
+  const mtagFont=`700 20px ${FONT_HAND}`;
+  mctx.font=mtagFont;
+  const mtagStr='🎯 오늘의 미션';
+  const mtagW=Math.ceil(mctx.measureText(mtagStr).width)+20;
+  mctx.font=missionFont;
+  const missionLines=wrapLinesFirst(mctx,currentItem.mission,jokeW-mtagW-10,jokeW);
+  const missionY=jokeY+jokeH;
+  const missionH=18+missionLines.length*JOKE_LH+16;
+
+  const comicH=paneH+jokeH+missionH;
+
+  /* 3) 구분선 */
+  const dividerY=comicY+comicH+40;
+
+  /* 4) 오늘의 한 문장 */
+  const quoteFont=`700 36px ${FONT_SERIF}`;
+  const srcFont=`400 21px ${FONT_HAND}`;
+  const quoteText=`“${currentItem.text}”`;
+  const sourceText=currentSourceLine;
+  const Q_LH=56, S_LH=32;
+  mctx.font=quoteFont;
+  const quoteLines=wrapLines(mctx,quoteText,inner-2*28-8);
+  mctx.font=srcFont;
+  const srcLines=wrapLines(mctx,sourceText,inner-2*28-8);
+  const boxTop=dividerY+26;
+  const boxH=26+quoteLines.length*Q_LH+12+srcLines.length*S_LH+24;
+
+  /* 5) 하단 */
+  const ruleY=boxTop+boxH+52;
+  const H=ruleY+150;
+
+  canvas.width=W; canvas.height=H;
+
+  /* 배경 */
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#fffcf5'); grad.addColorStop(1,'#f3ecdd');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+
+  /* 칩 */
+  ctx.textBaseline='middle';
+  let cx=M, cy=chipsTop;
+  chips.forEach((c,idx)=>{
+    if(idx===1 && !chipsOneRow){ cx=M; cy=chipsTop+chipH+chipGap; }
+    ctx.fillStyle='#f8f1e2'; cvRoundRect(ctx,cx,cy,c.w,chipH,chipH/2); ctx.fill();
+    ctx.strokeStyle='rgba(30,22,10,.14)'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.font=`700 ${chipSize}px ${FONT_SERIF}`;
+    ctx.fillStyle = idx===0 ? c.color : MUTED;
+    ctx.textAlign='left';
+    ctx.fillText(c.str, cx+17, cy+chipH/2+1);
+    cx+=c.w+chipGap;
+  });
+  ctx.textBaseline='alphabetic';
+
+  /* 만화 칸 본체 (둥근 테두리로 클립) */
+  ctx.save();
+  cvRoundRect(ctx,M,comicY,inner,comicH,16); ctx.clip();
+  ctx.fillStyle='#fff'; ctx.fillRect(M,comicY,inner,comicH);
+  /* 칸 배경 + 도트 */
+  ctx.fillStyle=meta.panel; ctx.fillRect(M,comicY,inner,paneH);
+  ctx.fillStyle='rgba(35,29,40,.13)';
+  for(let gy=comicY+7; gy<comicY+paneH; gy+=22){
+    for(let gx=M+7; gx<M+inner; gx+=22){
+      ctx.beginPath(); ctx.arc(gx,gy,3,0,Math.PI*2); ctx.fill();
+    }
   }
-  return n;
+  /* 캐릭터: 흰 배경을 패널 색과 multiply */
+  if(heroImg && heroImg.naturalWidth>0){
+    const heroSize=Math.round(leftW*1.12);
+    const heroX=M+panePad-Math.round(leftW*0.06);
+    const heroY=comicY+paneH-heroSize;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(M+3,comicY+3,inner-6,paneH-3); ctx.clip();
+    ctx.globalCompositeOperation='multiply';
+    ctx.drawImage(heroImg,heroX,heroY,heroSize,heroSize);
+    ctx.restore();
+  }
+  /* 캐릭터 이름 배지 */
+  (function(){
+    const nf=`700 21px ${FONT_HAND}`;
+    ctx.font=nf;
+    const nameW=Math.ceil(ctx.measureText(meta.name).width)+22;
+    const bw=nameW, bh=38;
+    const bx=M+panePad+2, by=comicY+paneH-bh-12;
+    ctx.save();
+    ctx.translate(bx+bw/2,by+bh/2); ctx.rotate(-3*Math.PI/180);
+    ctx.fillStyle=meta.el; cvRoundRect(ctx,-bw/2,-bh/2,bw,bh,bh/2); ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=3.5; ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(meta.name,0,1);
+    ctx.restore();
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  })();
+  /* 말풍선 */
+  (function(){
+    const bx=rightX, by=bubbleY, bw=rightW, bh=bubbleH;
+    ctx.fillStyle=INK; cvRoundRect(ctx,bx+5,by+5,bw,bh,18); ctx.fill();
+    ctx.fillStyle='#fff'; cvRoundRect(ctx,bx,by,bw,bh,18); ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=4; ctx.stroke();
+    /* 꼬리 */
+    ctx.beginPath(); ctx.moveTo(bx+3,by+bh-38); ctx.lineTo(bx-19,by+bh-23); ctx.lineTo(bx+3,by+bh-9); ctx.closePath();
+    ctx.fillStyle=INK; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(bx+2,by+bh-32); ctx.lineTo(bx-9,by+bh-23); ctx.lineTo(bx+2,by+bh-15); ctx.closePath();
+    ctx.fillStyle='#fff'; ctx.fill();
+    ctx.fillStyle=INK; ctx.font=BUBBLE_FONT;
+    drawLines(ctx,bubbleLines,bx+bPadX+2,by+bPadY+31,bLh);
+  })();
+  /* 외침 배지 */
+  (function(){
+    ctx.save();
+    ctx.translate(rightX+yellW/2,yellY+yellH/2); ctx.rotate(-5*Math.PI/180);
+    ctx.fillStyle=INK; cvRoundRect(ctx,-yellW/2+3,-yellH/2+3,yellW,yellH,10); ctx.fill();
+    ctx.fillStyle=meta.el; cvRoundRect(ctx,-yellW/2,-yellH/2,yellW,yellH,10); ctx.fill();
+    ctx.strokeStyle=INK; ctx.lineWidth=3.5; ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.font=yellFont; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(yellStr,0,1);
+    ctx.restore();
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  })();
+  /* ㅋㅋ 코믹 풀이 */
+  ctx.fillStyle='#fff'; ctx.fillRect(M,comicY+paneH,inner,jokeH);
+  ctx.strokeStyle=INK; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(M,jokeY+1.5); ctx.lineTo(M+inner,jokeY+1.5); ctx.stroke();
+  (function(){
+    const bx=M+JOKE_PADX, by=jokeY+3+15, bh=30;
+    ctx.fillStyle=INK; cvRoundRect(ctx,bx,by,laughW,bh,7); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font=laughFont; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('ㅋㅋ',bx+laughW/2,by+bh/2+1);
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillStyle=INK; ctx.font=jokeFont;
+    drawLines(ctx,jokeLines,bx+laughW+10,by+25,JOKE_LH);
+  })();
+  /* 오늘의 미션 */
+  ctx.fillStyle=meta.soft; ctx.fillRect(M,missionY,inner,missionH);
+  ctx.strokeStyle=INK; ctx.lineWidth=2.5; ctx.setLineDash([10,8]);
+  ctx.beginPath(); ctx.moveTo(M,missionY+1.5); ctx.lineTo(M+inner,missionY+1.5); ctx.stroke();
+  ctx.setLineDash([]);
+  (function(){
+    const bx=M+JOKE_PADX, by=missionY+17, bh=32;
+    ctx.fillStyle=meta.el; cvRoundRect(ctx,bx,by,mtagW,bh,7); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font=mtagFont; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(mtagStr,bx+mtagW/2,by+bh/2+1);
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillStyle=INK; ctx.font=missionFont;
+    drawLines(ctx,missionLines,bx+mtagW+10,by+25,JOKE_LH);
+  })();
+  ctx.restore();
+  /* 만화 칸 테두리 */
+  ctx.strokeStyle=INK; ctx.lineWidth=4;
+  cvRoundRect(ctx,M,comicY,inner,comicH,16); ctx.stroke();
+
+  /* 구분선: 오늘의 한 문장 */
+  (function(){
+    const df=`400 24px ${FONT_SERIF}`;
+    ctx.font=df;
+    const tw=Math.ceil(ctx.measureText('오늘의 한 문장').width)+24;
+    const tx=W/2-tw/2;
+    ctx.fillStyle=BRASS; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('오늘의 한 문장',W/2,dividerY);
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.strokeStyle='rgba(156,114,47,.45)'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(M+2,dividerY); ctx.lineTo(tx-12,dividerY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx+tw,dividerY); ctx.lineTo(W-M-2,dividerY); ctx.stroke();
+  })();
+
+  /* 오늘의 한 문장 (원문) 상자 */
+  ctx.save();
+  cvRoundRect(ctx,M,boxTop,inner,boxH,14); ctx.clip();
+  ctx.fillStyle='#fffdf8'; ctx.fillRect(M,boxTop,inner,boxH);
+  ctx.fillStyle=BRASS; ctx.fillRect(M,boxTop,6,boxH);
+  ctx.restore();
+  ctx.strokeStyle='rgba(156,114,47,.35)'; ctx.lineWidth=1.5;
+  cvRoundRect(ctx,M,boxTop,inner,boxH,14); ctx.stroke();
+
+  ctx.fillStyle=INK; ctx.font=quoteFont;
+  const qLast=drawLines(ctx,quoteLines,M+30,boxTop+26+44,Q_LH);
+  ctx.fillStyle=MUTED; ctx.font=srcFont;
+  const sFirst=qLast+12+26;
+  drawLines(ctx,srcLines,M+30,sFirst,S_LH);
+
+  /* 하단 구분선 · 날짜 · 저자 출처 */
+  ctx.strokeStyle='rgba(30,22,10,.12)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(M,ruleY+0.5); ctx.lineTo(W-M,ruleY+0.5); ctx.stroke();
+
+  ctx.fillStyle='#a39d8f';
+  ctx.font=`400 20px ${FONT_HAND}`;
+  ctx.fillText('팔자를 바꾸는 5분 · ' + new Date().toLocaleDateString('ko-KR'), M, ruleY+52);
+
+  const credit='김동하 저자 · 5분에 책 1권 읽기 | freenaag.github.io/korea-brain-power';
+  let cSize=19;
+  ctx.font=`400 ${cSize}px ${FONT_HAND}`;
+  while(cSize>13 && ctx.measureText(credit).width>inner){
+    cSize-=1;
+    ctx.font=`400 ${cSize}px ${FONT_HAND}`;
+  }
+  ctx.fillStyle=MUTED;
+  ctx.fillText(credit, M, ruleY+104);
 }
 
 document.getElementById('saveBtn').addEventListener('click', ()=>{
   if(!currentItem) return;
-  const canvas=document.getElementById('renderCanvas');
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width, H=canvas.height;
-
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  const grad=ctx.createLinearGradient(0,0,0,H);
-  if(dark){ grad.addColorStop(0,'#2a2736'); grad.addColorStop(1,'#15141c'); }
-  else{ grad.addColorStop(0,'#fffcf5'); grad.addColorStop(1,'#f3ecdd'); }
-  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
-
-  const M=60, maxW=W-M*2, FOOT_RULE=H-150;
-  const quoteText=`"${currentItem.text}"`, actionText='🌱 ' + currentItem.action;
-
-  // 본문 높이를 먼저 재서 하단 출처줄과 겹치지 않게 시작점을 잡는다
-  ctx.font='700 38px "Gowun Batang", serif';
-  const qLines=countLines(ctx, quoteText, maxW);
-  ctx.font='400 25px "Gowun Dodum", sans-serif';
-  const eLines=countLines(ctx, currentItem.explain, maxW);
-  ctx.font='400 23px "Gowun Dodum", sans-serif';
-  const aLines=countLines(ctx, actionText, maxW);
-  // 기존 카드의 여백감은 유지하고, 글이 길 때만 위로 밀어 하단 출처와 겹치지 않게 한다
-  let qy=214, ey=480, ay=620;
-  const qEnd=qy+(qLines-1)*54;
-  if(ey<qEnd+60) ey=qEnd+60;
-  const eEnd=ey+(eLines-1)*38;
-  if(ay<eEnd+60) ay=eEnd+60;
-  const aEnd=ay+(aLines-1)*36;
-  const limit=FOOT_RULE-40;
-  if(aEnd>limit){ const shift=aEnd-limit; qy-=shift; ey-=shift; ay-=shift; }
-
-  ctx.fillStyle = dark ? '#dd6249' : '#b8402c';
-  ctx.font='600 26px "Gowun Batang", serif';
-  ctx.fillText(`나의 일주: ${currentDayPillar.ganji} (${currentElement}) · 오늘: ${currentTodayPillar.ganji}`, M, 120);
-
-  ctx.fillStyle = dark ? '#ede8f3' : '#241f2c';
-  ctx.font='700 38px "Gowun Batang", serif';
-  wrapText(ctx, quoteText, M, qy, maxW, 54);
-
-  ctx.fillStyle = dark ? '#958fa9' : '#6c6577';
-  ctx.font='400 25px "Gowun Dodum", sans-serif';
-  wrapText(ctx, currentItem.explain, M, ey, maxW, 38);
-
-  ctx.fillStyle = dark ? '#cda15a' : '#9c722f';
-  ctx.font='400 23px "Gowun Dodum", sans-serif';
-  wrapText(ctx, actionText, M, ay, maxW, 36);
-
-  // 하단 구분선 · 날짜 · 저자 출처
-  ctx.strokeStyle = dark ? 'rgba(255,255,255,.10)' : 'rgba(30,22,10,.12)';
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(M, FOOT_RULE+0.5); ctx.lineTo(W-M, FOOT_RULE+0.5); ctx.stroke();
-
-  ctx.fillStyle = dark ? '#6e6a80' : '#a39d8f';
-  ctx.font='400 18px "Gowun Dodum", sans-serif';
-  ctx.fillText('팔자를 바꾸는 5분 · ' + new Date().toLocaleDateString('ko-KR'), M, H-96);
-
-  const credit='김동하 저자 · 5분에 책 1권 읽기 | freenaag.github.io/korea-brain-power';
-  let cSize=17;
-  ctx.font=`400 ${cSize}px "Gowun Dodum", sans-serif`;
-  while(cSize>12 && ctx.measureText(credit).width>maxW){
-    cSize-=1;
-    ctx.font=`400 ${cSize}px "Gowun Dodum", sans-serif`;
-  }
-  ctx.fillStyle = dark ? '#958fa9' : '#6c6577';
-  ctx.fillText(credit, M, H-52);
-
-  document.getElementById('modalImg').src = canvas.toDataURL('image/png');
-  document.getElementById('modalBackdrop').classList.add('open');
-  if(typeof gtag === 'function'){
-    gtag('event', 'save_image', { element: currentElement });
+  const heroImg=document.getElementById('heroImg');
+  const open=()=>{
+    renderComicCard(heroImg);
+    const canvas=document.getElementById('renderCanvas');
+    document.getElementById('modalImg').src = canvas.toDataURL('image/png');
+    document.getElementById('modalBackdrop').classList.add('open');
+    if(typeof gtag === 'function'){
+      gtag('event', 'save_image', { element: currentElement });
+    }
+  };
+  if(heroImg.complete && heroImg.naturalWidth>0){ open(); }
+  else{
+    heroImg.addEventListener('load', open, {once:true});
+    heroImg.addEventListener('error', open, {once:true});
   }
 });
 document.getElementById('modalClose').addEventListener('click', ()=>{
